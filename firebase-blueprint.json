@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "teammate": {
+      "title": "Teammate",
+      "description": "A teammate in the software project management system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "avatarColor": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "role", "avatarColor"]
+    },
+    "project": {
+      "title": "Project",
+      "description": "A software project being monitored.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "managerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed"] },
+        "startDate": { "type": "string" },
+        "endDate": { "type": "string" },
+        "progress": { "type": "integer" },
+        "members": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      },
+      "required": ["id", "name", "description", "managerId", "status", "startDate", "endDate", "progress", "members"]
+    },
+    "task": {
+      "title": "Task",
+      "description": "An agile task belonging to a software project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "assignee": { "type": "string" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"] },
+        "status": { "type": "string", "enum": ["todo", "in_progress", "review", "done"] },
+        "dueDate": { "type": "string" },
+        "progress": { "type": "integer" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "projectId", "title", "description", "assignee", "priority", "status", "dueDate", "progress", "createdAt"]
+    },
+    "activity_log": {
+      "title": "ActivityLog",
+      "description": "A live-syncing activity monitor log in Firestore.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "projectId": { "type": "string" },
+        "projectName": { "type": "string" },
+        "userName": { "type": "string" },
+        "type": { "type": "string" },
+        "description": { "type": "string" },
+        "timestamp": { "type": "string" }
+      },
+      "required": ["id", "projectId", "projectName", "userName", "type", "description", "timestamp"]
+    }
+  },
+  "firestore": {
+    "teammates": {
+      "schema": "teammate",
+      "description": "List of active software team members and roles."
+    },
+    "projects": {
+      "schema": "project",
+      "description": "Projects list and high-level descriptions."
+    },
+    "tasks": {
+      "schema": "task",
+      "description": "Granular agile task board list."
+    },
+    "activity_logs": {
+      "schema": "activity_log",
+      "description": "Feed of latest updates on projects and tasks."
+    }
+  }
+}

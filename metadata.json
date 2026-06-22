@@ -1,0 +1,6 @@
+{
+  "name": "Software Project Management System",
+  "description": "سیستم پیشرفته مدیریت پروژه‌های نرم‌افزاری با امکان ساخت پروژه، تعریف وظایف و اعضا، گزارش‌دهی پیشرفت و نمودارهای آماری هماهنگ با دیتابیس ابری",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

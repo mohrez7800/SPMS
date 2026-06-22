@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap');
+
+@theme {
+  --font-sans: "Vazirmatn", "Inter", system-ui, sans-serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  direction: rtl;
+  background-color: #f8fafc;
+  color: #0f172a;
+}

@@ -1,0 +1,30 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Rules for Teammates collection
+    match /teammates/{teammateId} {
+      allow read, write: if true;
+    }
+
+    // Rules for Projects collection
+    match /projects/{projectId} {
+      allow read, write: if true;
+    }
+
+    // Rules for Tasks collection
+    match /tasks/{taskId} {
+      allow read, write: if true;
+    }
+
+    // Rules for Activity Logs collection
+    match /activity_logs/{logId} {
+      allow read, write: if true;
+    }
+  }
+}
